@@ -16,6 +16,10 @@ DappWeb 发起的独立开源学习社区。我们用小程序、反例和可复
 
 互动页只在浏览器中用 JavaScript 枚举有限输入，不调用 Rattle 编译器或 AnTT 检查器。想跑上游示例，请读 [Linux 构建说明](docs/setup.md) 和[术语表](docs/glossary.md)。上游是存在已知缺陷的研究预览，仅在隔离环境中运行可信示例。参阅[上游限制](https://github.com/anthropics/rattle#security-considerations)。
 
+## 把练习用到 Agent 工具选择
+
+A 得 40 分，B 得 90 分。如果返回的分数是 90，却选了工具 A，只检查最大值就会漏掉这次错误。[运行离线路由实验](examples/agent-routing/)可以比较四种验收规则。示例只用 Python 标准库，数据为合成样例，运行时不调用大模型。
+
 ## 参与
 
 欢迎提交[提问与纠错](https://github.com/dappweb/rattle-cn/issues/new?template=question.yml)、[复现报告](https://github.com/dappweb/rattle-cn/issues/new?template=reproduce.yml)或一组能说明某条契约为什么必要的反例。发布前请删除隐私信息。

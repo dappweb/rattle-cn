@@ -1,0 +1,56 @@
+[
+  {
+    "a": 12,
+    "b": 47,
+    "reply": {
+      "tool": "B",
+      "score": 48
+    },
+    "kind": "invented"
+  },
+  {
+    "a": 40,
+    "b": 90,
+    "reply": {
+      "tool": "A",
+      "score": 90
+    },
+    "kind": "wrong-tool"
+  },
+  {
+    "a": 64,
+    "b": 64,
+    "reply": {
+      "tool": "B",
+      "score": 64
+    },
+    "kind": "tie"
+  },
+  {
+    "a": 15,
+    "b": 200,
+    "reply": {
+      "tool": "B",
+      "score": 200
+    },
+    "kind": "valid-b"
+  },
+  {
+    "a": 255,
+    "b": 10,
+    "reply": {
+      "tool": "A",
+      "score": 255
+    },
+    "kind": "valid-a"
+  },
+  {
+    "a": 0,
+    "b": 0,
+    "reply": {
+      "tool": "A",
+      "score": 0
+    },
+    "kind": "valid-tie"
+  }
+]
