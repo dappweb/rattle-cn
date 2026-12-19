@@ -12,6 +12,8 @@ DappWeb 发起的独立开源学习社区。我们用小程序、反例和可复
 2. 保持实现不变，加上「结果等于其中一个输入」，再运行一次。
 3. [看看为什么只剩 511 组通过](docs/contract-example.md)，再[对照上游的程序、规格与证明](docs/first-proof.md)。
 
+[![给契约增加条件后，返回 255 的实现仅通过 511 组检查，首个反例为 (0, 0)](docs/images/max-lab.png)](https://rattle.dappweb.ai/lab/)
+
 互动页只在浏览器中用 JavaScript 枚举有限输入，不调用 Rattle 编译器或 AnTT 检查器。想跑上游示例，请读 [Linux 构建说明](docs/setup.md) 和[术语表](docs/glossary.md)。上游是存在已知缺陷的研究预览，仅在隔离环境中运行可信示例。参阅[上游限制](https://github.com/anthropics/rattle#security-considerations)。
 
 ## 参与
