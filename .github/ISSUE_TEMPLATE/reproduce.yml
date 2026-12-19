@@ -1,0 +1,44 @@
+name: 复现报告
+description: 记录一次构建、示例运行或证明检查，方便其他人复核
+title: "[复现] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        成功和失败的记录都欢迎。仅运行已审阅的可信示例。请移除令牌、私有路径和个人信息。
+  - type: input
+    id: target
+    attributes:
+      label: 示例与版本
+      description: 请附上固定到提交的示例链接，或写明仓库、文件路径和提交号。使用预编译包时也请注明包的来源与版本。
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: 运行环境
+      description: 写明操作系统、CPU 架构和相关工具版本。使用容器时请注明镜像版本。
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 操作步骤与命令
+      description: 从起始目录写起，保留构建参数和对示例做过的改动。
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: 预期与实际结果
+      description: 摘录关键输出，遇到失败时指出停在哪一步。
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: 检查范围与限制
+      description: 哪些步骤实际跑过？是否跳过证明？如检查了证明，请说明契约及依赖的假设。
+      placeholder: 例如，仅完成构建和一个输入的运行，使用了 --unproved，未检查证明。
+    validations:
+      required: true

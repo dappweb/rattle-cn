@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>读懂第一个证明 · Rattle 中文社区</title>
+<meta name="description" content="用 Rattle 的 max 函数，沿着程序、规格和 AnTT 证明理解两个分支。">
+<link rel="canonical" href="https://rattle.dappweb.ai/first-proof/"><meta property="og:url" content="https://rattle.dappweb.ai/first-proof/">
+<meta property="og:site_name" content="Rattle 中文社区"><meta property="og:locale" content="zh_CN">
+<meta property="og:type" content="website"><meta property="og:title" content="读懂第一个证明 · Rattle 中文社区"><meta property="og:description" content="用 Rattle 的 max 函数，沿着程序、规格和 AnTT 证明理解两个分支。">
+<meta property="og:image" content="https://rattle.dappweb.ai/share.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/mark.svg"><link rel="stylesheet" href="/style.css">
+<script type="module" src="/site.js"></script>
+</head>
+<body><a class="skip" href="#main">跳到正文</a>
+<header><div class="wrap bar"><a class="brand" href="/"><img src="/mark.svg" width="35" height="35" alt="">Rattle <span>中文社区</span></a>
+<nav id="nav" aria-label="主导航"><a href="/">首页</a><a href="/#learn" class="active">学习指南</a><a href="/lab/">互动练习</a><a href="/#resources">资源导航</a><a href="/#community">社区</a></nav>
+<div class="tools"><button id="open-search" aria-label="搜索站内内容"><svg viewBox="0 0 24 24" class="icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.7" cy="10.7" r="7.4"/><path d="m16.4 16.3 4.8 4.8"/></svg><span>搜索</span><kbd>⌘ K</kbd></button>
+<a class="git" aria-label="GitHub 开源仓库" href="https://github.com/dappweb/rattle-cn"><svg viewBox="0 0 24 24" class="icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M12 .8a11.5 11.5 0 0 0-3.64 22.41c.59.11.8-.25.8-.56v-2.12c-3.27.71-3.96-1.37-3.96-1.37-.53-1.36-1.31-1.72-1.31-1.72-1.07-.72.08-.71.08-.71 1.18.08 1.8 1.21 1.8 1.21 1.05 1.8 2.76 1.28 3.43.98.1-.76.41-1.28.75-1.57-2.61-.3-5.36-1.31-5.36-5.8 0-1.29.46-2.34 1.21-3.16-.12-.3-.52-1.5.12-3.12 0 0 .99-.32 3.25 1.21a11.27 11.27 0 0 1 5.91 0c2.26-1.53 3.25-1.21 3.25-1.21.64 1.62.24 2.82.12 3.12a4.55 4.55 0 0 1 1.21 3.16c0 4.51-2.75 5.5-5.38 5.8.43.37.8 1.08.8 2.18v3.12c0 .31.21.67.81.56A11.5 11.5 0 0 0 12 .8Z"/></svg></a>
+<button id="menu" aria-expanded="false" aria-controls="nav" aria-label="打开导航"><svg viewBox="0 0 24 24" class="icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18M3 12h18M3 19h18"/></svg></button></div>
+</div></header>
+<main id="main"><article><a class="back" href="/#learn">← 返回学习路径</a><h1>用两个数的最大值读懂第一个证明</h1>
+<p>如果有人把 <code>max(2, 7)</code> 写成返回 2，你会用一个测试抓住它。换个问题，<strong>怎样说明任意两个 <code>u8</code> 输入都能得到较大值？</strong> 先读完下面三处代码，再决定是否需要搭建环境。</p>
+<p>本文跟随 Anthropic Rattle 的 <a href="https://github.com/anthropics/rattle/commit/3237c1496bb7566637d2bacf51c67d8c984d4e56">固定版本 <code>3237c149</code></a>。三个文件都在同一个库里，文件名相同的两份 <code>Lib.antt</code> 各有分工。</p>
+<h2>先读程序和契约</h2>
+<p>打开 <a href="https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/tests/programs/separate/a/src/lib.rt#L24-L29"><code>src/lib.rt</code> 第 24–29 行</a>。两个输入都是 0 到 255 的整数。函数在 <code>x &lt; y</code> 时返回 <code>y</code>，其余情况返回 <code>x</code>。</p>
+<ul>
+<li><code>#[total]</code> 要求函数不触发 panic，并在没有线程饥饿等模型假设下终止。</li>
+<li><code>ensures { result ≡ specs.larger x y }</code> 规定每次正常返回时，结果都等于规格函数 <code>larger</code> 给出的值。它在证明阶段使用，不会在运行时再计算一遍。</li>
+</ul>
+<h2>再查“较大”的定义</h2>
+<p><a href="https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/tests/programs/separate/a/specs/Lib.antt#L8-L9"><code>specs/Lib.antt</code></a> 把输入视为数学上的自然数。读 <code>cond (ltb x y) y x</code> 时，先看比较结果，再看两个候选值。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>分支</th>
+<th>程序返回</th>
+<th>规格要求</th>
+<th>试算</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>x &lt; y</code></td>
+<td><code>y</code></td>
+<td><code>y</code></td>
+<td><code>(2, 7) → 7</code></td>
+</tr>
+<tr>
+<td><code>x ≥ y</code></td>
+<td><code>x</code></td>
+<td><code>x</code></td>
+<td><code>(7, 2) → 7</code>，<code>(4, 4) → 4</code></td>
+</tr>
+</tbody></table></div>
+<p>右侧的数字帮助理解。证明要覆盖的是左侧两种情况，它们合起来包含全部输入。</p>
+<h2>最后看证明</h2>
+<p>打开 <a href="https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/tests/programs/separate/a/proofs/Lib.antt#L21-L22"><code>proofs/Lib.antt</code> 第 21–22 行</a>。编译器为 <code>max</code> 生成了一个待证目标 <code>returns</code>。证明用 <code>elim</code> 根据 <code>known.if-x-y.branch</code> 分情况，再由 <code>grind_qf</code> 在每种情况下利用已知的比较关系和等式完成推理。AnTT 负责检查证明。</p>
+<h3>自测</h3>
+<p>如果把程序改成永远返回 <code>x</code>，保留原来的规格，哪一行会出现反例？如果同时把规格也改成永远返回 <code>x</code>，会发生什么？</p>
+<details>
+<summary>展开答案</summary>
+
+<p>第一行。取 <code>(2, 7)</code>，程序返回 2，规格要求 7。如果两处都改成返回 <code>x</code>，程序又满足新规格，却失去了取较大值的功能。审阅规格时，试着检查结果能否同时满足两个条件。它至少和两个输入一样大，并且一定来自这两个输入。</p>
+</details>
+
+<h2>在本地复现</h2>
+<p>完成<a href="/setup/">环境准备</a>后，在上游仓库根目录运行以下命令。目标名来自 <a href="https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/tests/programs/separate/a/BUILD.bazel"><code>a/BUILD.bazel</code></a>。它会构建整个库，包含 <code>max</code> 的证明检查。</p>
+<pre><code class="language-bash">cd rattle
+bazel build //tests/programs/separate/a:a
+</code></pre>
+<p>构建成功时不一定有逐条证明日志。记录退出状态、所用提交和任何公理提示。构建失败时先区分环境错误和待证目标，不能把下载失败当作反例。</p>
+<p><strong>可信边界</strong>　证明针对编译器中间表示和指定规格。源码前端、证明检查器及机器模型都有可信假设。上游处于研究预览阶段，存在已知缺陷。仅在隔离环境中处理可信示例，勿用于生产或判断陌生代码是否安全。</p>
+<p>继续阅读 <a href="https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/docs/GUIDE.md#proofs">契约与证明指南</a> 和 <a href="https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/docs/THREAT_MODEL.md">上游可信边界说明</a>。</p>
+
+    <a class="next" href="/lab/">动手找一个反例 <svg viewBox="0 0 24 24" class="icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></article></main>
+<footer><div class="wrap"><a class="brand" href="/"><img src="/mark.svg" width="35" height="35" alt="">Rattle <span>中文社区</span></a><p>由 DappWeb 发起的独立开源社区，与 Anthropic 无隶属关系。</p><div><a href="https://github.com/dappweb/rattle-cn">GitHub</a><a href="https://github.com/dappweb/rattle-cn/issues">反馈问题</a><a href="https://github.com/dappweb/rattle-cn/blob/main/LICENSE">Apache-2.0</a></div></div></footer>
+<dialog aria-label="搜索站内内容"><div class="panel"><div class="field"><svg viewBox="0 0 24 24" class="icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.7" cy="10.7" r="7.4"/><path d="m16.4 16.3 4.8 4.8"/></svg><input type="search" autocomplete="off" aria-label="搜索文档与练习" id="query" placeholder="搜索文档与练习…"><button id="cancel" aria-label="关闭搜索"><svg viewBox="0 0 24 24" class="icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div>
+<div class="results"><a href="/first-proof/">读懂第一个证明<small>用 Rattle 的 max 函数，沿着程序、规格和 AnTT 证明理解两个分支。</small></a><a href="/lab/">动手找一个反例<small>互动练习，在浏览器切换实现与契约，枚举 65,536 组输入，查看通过数与反例。</small></a><a href="/setup/">搭建本地环境<small>在 Linux 上构建 Rattle 和 AnTT，检查 Toy.antt 与上游示例，了解运行要求与限制。</small></a><a href="/contract-example/">检查完 65,536 组输入，为什么 max 还是错的？<small>通过一个永远返回 255 的函数，发现程序契约中遗漏的条件。</small></a><a href="/glossary/">Rattle 与 AnTT 术语表<small>了解 u8、规格、契约、ensures、total、证明目标和枚举等概念。</small></a><p hidden id="empty">没找到相关内容，试试「契约」或「环境」。</p></div></div></dialog></body></html>

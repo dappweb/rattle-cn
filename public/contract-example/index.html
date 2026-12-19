@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>检查完 65,536 组输入，为什么 max 还是错的？ · Rattle 中文社区</title>
+<meta name="description" content="通过一个永远返回 255 的函数，发现程序契约中遗漏的条件。">
+<link rel="canonical" href="https://rattle.dappweb.ai/contract-example/"><meta property="og:url" content="https://rattle.dappweb.ai/contract-example/">
+<meta property="og:site_name" content="Rattle 中文社区"><meta property="og:locale" content="zh_CN">
+<meta property="og:type" content="article"><meta property="og:title" content="检查完 65,536 组输入，为什么 max 还是错的？ · Rattle 中文社区"><meta property="og:description" content="通过一个永远返回 255 的函数，发现程序契约中遗漏的条件。">
+<meta property="og:image" content="https://rattle.dappweb.ai/share.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/mark.svg"><link rel="stylesheet" href="/style.css">
+<script type="module" src="/site.js"></script>
+</head>
+<body><a class="skip" href="#main">跳到正文</a>
+<header><div class="wrap bar"><a class="brand" href="/"><img src="/mark.svg" width="35" height="35" alt="">Rattle <span>中文社区</span></a>
+<nav id="nav" aria-label="主导航"><a href="/">首页</a><a href="/#learn" class="active">学习指南</a><a href="/lab/">互动练习</a><a href="/#resources">资源导航</a><a href="/#community">社区</a></nav>
+<div class="tools"><button id="open-search" aria-label="搜索站内内容"><svg viewBox="0 0 24 24" class="icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.7" cy="10.7" r="7.4"/><path d="m16.4 16.3 4.8 4.8"/></svg><span>搜索</span><kbd>⌘ K</kbd></button>
+<a class="git" aria-label="GitHub 开源仓库" href="https://github.com/dappweb/rattle-cn"><svg viewBox="0 0 24 24" class="icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M12 .8a11.5 11.5 0 0 0-3.64 22.41c.59.11.8-.25.8-.56v-2.12c-3.27.71-3.96-1.37-3.96-1.37-.53-1.36-1.31-1.72-1.31-1.72-1.07-.72.08-.71.08-.71 1.18.08 1.8 1.21 1.8 1.21 1.05 1.8 2.76 1.28 3.43.98.1-.76.41-1.28.75-1.57-2.61-.3-5.36-1.31-5.36-5.8 0-1.29.46-2.34 1.21-3.16-.12-.3-.52-1.5.12-3.12 0 0 .99-.32 3.25 1.21a11.27 11.27 0 0 1 5.91 0c2.26-1.53 3.25-1.21 3.25-1.21.64 1.62.24 2.82.12 3.12a4.55 4.55 0 0 1 1.21 3.16c0 4.51-2.75 5.5-5.38 5.8.43.37.8 1.08.8 2.18v3.12c0 .31.21.67.81.56A11.5 11.5 0 0 0 12 .8Z"/></svg></a>
+<button id="menu" aria-expanded="false" aria-controls="nav" aria-label="打开导航"><svg viewBox="0 0 24 24" class="icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18M3 12h18M3 19h18"/></svg></button></div>
+</div></header>
+<main id="main"><article><a class="back" href="/#learn">← 返回学习路径</a><h1>检查完 65,536 组输入，为什么 max 还是错的？</h1>
+<p>请你做一次代码评审。同事写了一个函数，接收两个八位无符号整数，返回较大的那个。他说所有可能的输入都检查过了，全部通过。你点开实现，里面只有一句 <code>return 255</code>。</p>
+<p>试一下 <code>max(2, 7)</code> 就知道它错了。那份全绿的检查报告是怎么来的？</p>
+<h2>先让错误实现通过</h2>
+<p>打开 DappWeb 发起的独立社区 <a href="/lab/">Rattle 中文社区互动练习</a>，保留默认的「总是返回 255」和「结果不小于两个输入」，点击「检查所有输入」。</p>
+<p>两个参数都是 <code>u8</code>，各有 256 种取值。调换顺序也要检查，因为函数可能偏心，只返回第一个数。这样一共有 256 × 256 组有序输入。</p>
+<p>网页逐组检查这条契约，符号 <code>∧</code> 表示两个条件必须同时成立。</p>
+<pre><code class="language-text">result ≥ x ∧ result ≥ y
+</code></pre>
+<p>255 恰好是这个类型能表示的最大值。无论输入什么，它都不会小于任何一个参数。检查报告完全可以是对的。我们要求的是一个<strong>上界</strong>，而 255 永远是合格的上界。</p>
+<h2>只改契约，再跑一次</h2>
+<p>保留原来的实现，改选「结果不小于两个输入，且等于其中之一」。新增的 <code>∨</code> 表示两个条件至少有一个成立。</p>
+<pre><code class="language-text">result ≥ x ∧ result ≥ y ∧ (result = x ∨ result = y)
+</code></pre>
+<p>这次连 <code>(0, 0)</code> 都过不了。两个候选值都是 0，返回 255 显然违反了新条件。再依次换成「总是返回第一个数」和「返回较大值」，观察哪些结果发生了变化。</p>
+<p>我们用独立的本地 JavaScript 脚本枚举了所有输入，得到以下通过组数。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>实现</th>
+<th align="right">只检查上界</th>
+<th align="right">再要求结果来自输入</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>返回较大值</td>
+<td align="right">65,536</td>
+<td align="right">65,536</td>
+</tr>
+<tr>
+<td>总是返回 <code>x</code></td>
+<td align="right">32,896</td>
+<td align="right">32,896</td>
+</tr>
+<tr>
+<td>总是返回 <code>255</code></td>
+<td align="right">65,536</td>
+<td align="right">511</td>
+</tr>
+</tbody></table></div>
+<p>第二行的数字没变，因为 <code>x</code> 本来就来自输入。第三行的 511 也可以手算。固定 <code>x = 255</code> 有 256 组，固定 <code>y = 255</code> 又有 256 组，两边都算了 <code>(255, 255)</code>，所以要减去一组。</p>
+<p>还有一个反向练习。假如只保留「结果来自输入」，删去对上界的要求，哪个错误实现又能全部通过？拿出刚才的第二行就能回答。每个条件都要有自己的作用，也可以给每个条件各留一个反例。</p>
+<h2>Rattle 和 AnTT 在哪里用上？</h2>
+<p>网页和上表都只用了 JavaScript。要看真正的证明，可以读 <a href="https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/tests/programs/separate/a/src/lib.rt#L24-L29">Rattle 上游的 max 函数</a>。它的契约直接要求返回值等于<a href="https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/tests/programs/separate/a/specs/Lib.antt#L8-L9">规格函数 larger</a>。<a href="https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/tests/programs/separate/a/proofs/Lib.antt#L21-L22">对应的 AnTT 证明</a> 按比较结果分成两种情况，分别推导出程序返回值满足契约。本文没有运行 Rattle 编译器或 AnTT 检查器。</p>
+<p>下一次让 AI 生成代码和契约时，试着先把实现遮住，只读契约。<strong>能不能写一个明显违背需求、却能满足这份契约的函数？</strong> 如果能，先把这个反例留给团队，再修改规格。</p>
+<p>想沿着源码读懂两个分支，可以继续看<a href="/first-proof/">用两个数的最大值读懂第一个证明</a>。</p>
+<p><em>本文由 AI 辅助撰写。</em></p>
+
+    <a class="next" href="/lab/">动手找一个反例 <svg viewBox="0 0 24 24" class="icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></article></main>
+<footer><div class="wrap"><a class="brand" href="/"><img src="/mark.svg" width="35" height="35" alt="">Rattle <span>中文社区</span></a><p>由 DappWeb 发起的独立开源社区，与 Anthropic 无隶属关系。</p><div><a href="https://github.com/dappweb/rattle-cn">GitHub</a><a href="https://github.com/dappweb/rattle-cn/issues">反馈问题</a><a href="https://github.com/dappweb/rattle-cn/blob/main/LICENSE">Apache-2.0</a></div></div></footer>
+<dialog aria-label="搜索站内内容"><div class="panel"><div class="field"><svg viewBox="0 0 24 24" class="icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.7" cy="10.7" r="7.4"/><path d="m16.4 16.3 4.8 4.8"/></svg><input type="search" autocomplete="off" aria-label="搜索文档与练习" id="query" placeholder="搜索文档与练习…"><button id="cancel" aria-label="关闭搜索"><svg viewBox="0 0 24 24" class="icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div>
+<div class="results"><a href="/first-proof/">读懂第一个证明<small>用 Rattle 的 max 函数，沿着程序、规格和 AnTT 证明理解两个分支。</small></a><a href="/lab/">动手找一个反例<small>互动练习，在浏览器切换实现与契约，枚举 65,536 组输入，查看通过数与反例。</small></a><a href="/setup/">搭建本地环境<small>在 Linux 上构建 Rattle 和 AnTT，检查 Toy.antt 与上游示例，了解运行要求与限制。</small></a><a href="/contract-example/">检查完 65,536 组输入，为什么 max 还是错的？<small>通过一个永远返回 255 的函数，发现程序契约中遗漏的条件。</small></a><a href="/glossary/">Rattle 与 AnTT 术语表<small>了解 u8、规格、契约、ensures、total、证明目标和枚举等概念。</small></a><p hidden id="empty">没找到相关内容，试试「契约」或「环境」。</p></div></div></dialog></body></html>

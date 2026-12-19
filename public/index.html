@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rattle 中文社区 · 可验证编程与 AnTT 入门</title>
+<meta name="description" content="从求最大值的程序开始学习可验证编程，阅读 Rattle 中文指南与 AnTT 证明，动手检查契约。由 DappWeb 发起的独立开源社区。">
+<link rel="canonical" href="https://rattle.dappweb.ai/"><meta property="og:url" content="https://rattle.dappweb.ai/">
+<meta property="og:site_name" content="Rattle 中文社区"><meta property="og:locale" content="zh_CN">
+<meta property="og:type" content="website"><meta property="og:title" content="Rattle 中文社区 · 可验证编程与 AnTT 入门"><meta property="og:description" content="从求最大值的程序开始学习可验证编程，阅读 Rattle 中文指南与 AnTT 证明，动手检查契约。由 DappWeb 发起的独立开源社区。">
+<meta property="og:image" content="https://rattle.dappweb.ai/share.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/mark.svg"><link rel="stylesheet" href="/style.css">
+<script type="module" src="/site.js"></script>
+</head>
+<body><a class="skip" href="#main">跳到正文</a>
+<header><div class="wrap bar"><a class="brand" href="/"><img src="/mark.svg" width="35" height="35" alt="">Rattle <span>中文社区</span></a>
+<nav id="nav" aria-label="主导航"><a href="/" class="active">首页</a><a href="/#learn">学习指南</a><a href="/lab/">互动练习</a><a href="/#resources">资源导航</a><a href="/#community">社区</a></nav>
+<div class="tools"><button id="open-search" aria-label="搜索站内内容"><svg viewBox="0 0 24 24" class="icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.7" cy="10.7" r="7.4"/><path d="m16.4 16.3 4.8 4.8"/></svg><span>搜索</span><kbd>⌘ K</kbd></button>
+<a class="git" aria-label="GitHub 开源仓库" href="https://github.com/dappweb/rattle-cn"><svg viewBox="0 0 24 24" class="icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M12 .8a11.5 11.5 0 0 0-3.64 22.41c.59.11.8-.25.8-.56v-2.12c-3.27.71-3.96-1.37-3.96-1.37-.53-1.36-1.31-1.72-1.31-1.72-1.07-.72.08-.71.08-.71 1.18.08 1.8 1.21 1.8 1.21 1.05 1.8 2.76 1.28 3.43.98.1-.76.41-1.28.75-1.57-2.61-.3-5.36-1.31-5.36-5.8 0-1.29.46-2.34 1.21-3.16-.12-.3-.52-1.5.12-3.12 0 0 .99-.32 3.25 1.21a11.27 11.27 0 0 1 5.91 0c2.26-1.53 3.25-1.21 3.25-1.21.64 1.62.24 2.82.12 3.12a4.55 4.55 0 0 1 1.21 3.16c0 4.51-2.75 5.5-5.38 5.8.43.37.8 1.08.8 2.18v3.12c0 .31.21.67.81.56A11.5 11.5 0 0 0 12 .8Z"/></svg></a>
+<button id="menu" aria-expanded="false" aria-controls="nav" aria-label="打开导航"><svg viewBox="0 0 24 24" class="icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18M3 12h18M3 19h18"/></svg></button></div>
+</div></header>
+<main id="main"><div class="hero">
+  <div class="wrap split">
+    <div class="intro">
+      <div class="kicker"><i></i> RATTLE <span>/</span> ZH-CN</div>
+      <h1><b>Rattle</b> 中文社区</h1>
+      <p>一起学习可验证编程。从第一行 Rattle 代码出发，<br class="wide">读懂程序契约，用 AnTT 检查证明。</p>
+      <div class="buttons">
+        <a class="btn primary" href="/first-proof/">开始学习 <svg viewBox="0 0 24 24" class="icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+        <a class="btn" href="/lab/"><svg viewBox="0 0 24 24" class="icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m7 6-5 6 5 6m10-12 5 6-5 6M14.5 3l-5 18"/></svg> 互动练习</a>
+      </div>
+      <div class="note"><svg viewBox="0 0 24 24" class="icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v5m0-9v.5"/></svg> 独立开源社区 · Rattle 目前处于研究预览阶段</div>
+    </div>
+    <div class="art" aria-hidden="true">
+      <div class="plate"><i></i><i></i><i></i><i></i></div>
+      <img width="1770" height="1380" fetchpriority="high" src="/knot.webp" alt="">
+    </div>
+  </div>
+</div>
+<section id="learn" class="wrap block">
+  <div class="sectionhead"><h2>学习路径</h2><a href="/glossary/">查看术语表 <svg viewBox="0 0 24 24" class="icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div>
+  <div class="cards">
+    <a href="/first-proof/"><div><i><svg viewBox="0 0 24 24" class="icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6C8 3.4 5 4 2 4.5v15C6 18 9 18.5 12 20c3-1.5 6-2 10-.5v-15C19 4 16 3.4 12 6v14"/></svg></i><small>01 / 入门</small></div>
+      <h3>读懂第一个证明 <svg viewBox="0 0 24 24" class="icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></h3><p>跟着一个求最大值的函数，分清程序、规格和证明各自做什么。</p></a>
+    <a href="/lab/"><div><i><svg viewBox="0 0 24 24" class="icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m7 6-5 6 5 6m10-12 5 6-5 6M14.5 3l-5 18"/></svg></i><small>02 / 练习</small></div>
+      <h3>动手找一个反例 <svg viewBox="0 0 24 24" class="icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></h3><p>在浏览器里改一条规则，看看哪些错误实现也能通过检查。</p></a>
+    <a href="/setup/"><div><i><svg viewBox="0 0 24 24" class="icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2.8"/><path d="m6 9 3 3-3 3m6 0h5"/></svg></i><small>03 / 实践</small></div>
+      <h3>搭建本地环境 <svg viewBox="0 0 24 24" class="icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></h3><p>在 Linux 上构建 AnTT 和 Rattle，亲手检查上游示例。</p></a>
+  </div>
+</section>
+<section id="resources" class="wrap block resources">
+ <div class="sectionhead"><h2>开发者资源</h2><div class="filters" role="group" aria-label="资源分类"><button aria-pressed="true" data-cat="all">全部</button><button aria-pressed="false" data-cat="upstream">上游文档</button><button aria-pressed="false" data-cat="community">社区项目</button></div></div>
+ <div class="resources-list"><a data-kind="community" href="/contract-example/"><small>社区项目</small><strong>检查完 65,536 组输入，为什么 max 还是错的？</strong><span>互动练习详解</span><svg viewBox="0 0 24 24" class="icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+<a data-kind="upstream" href="https://github.com/anthropics/rattle"><small>上游文档</small><strong>Rattle 与 AnTT 源码</strong><span>项目概览、示例与已知局限</span><svg viewBox="0 0 24 24" class="icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+<a data-kind="upstream" href="https://github.com/anthropics/rattle/blob/main/rattle/docs/GUIDE.md"><small>上游文档</small><strong>Rattle 编程指南</strong><span>语言语法、契约和证明</span><svg viewBox="0 0 24 24" class="icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+<a data-kind="upstream" href="https://github.com/anthropics/rattle/blob/main/antt/docs/primer.md"><small>上游文档</small><strong>AnTT 入门教程</strong><span>从小例子开始读证明</span><svg viewBox="0 0 24 24" class="icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+<a data-kind="community" href="https://github.com/fkodom/rattlings"><small>社区项目</small><strong>Rattlings</strong><span>循序渐进的第三方练习</span><svg viewBox="0 0 24 24" class="icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+<a data-kind="community" href="https://github.com/rattlelang/awesome-rattle"><small>社区项目</small><strong>Awesome Rattle</strong><span>社区维护的资源清单</span><svg viewBox="0 0 24 24" class="icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+</section>
+<section class="join" id="community"><div class="wrap">
+ <div><h2>参与中文社区</h2><p>带着问题来，也欢迎带着一次复现结果回来。</p></div>
+ <div class="buttons"><a class="btn primary" href="https://github.com/dappweb/rattle-cn/discussions"><svg viewBox="0 0 24 24" class="icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M12 .8a11.5 11.5 0 0 0-3.64 22.41c.59.11.8-.25.8-.56v-2.12c-3.27.71-3.96-1.37-3.96-1.37-.53-1.36-1.31-1.72-1.31-1.72-1.07-.72.08-.71.08-.71 1.18.08 1.8 1.21 1.8 1.21 1.05 1.8 2.76 1.28 3.43.98.1-.76.41-1.28.75-1.57-2.61-.3-5.36-1.31-5.36-5.8 0-1.29.46-2.34 1.21-3.16-.12-.3-.52-1.5.12-3.12 0 0 .99-.32 3.25 1.21a11.27 11.27 0 0 1 5.91 0c2.26-1.53 3.25-1.21 3.25-1.21.64 1.62.24 2.82.12 3.12a4.55 4.55 0 0 1 1.21 3.16c0 4.51-2.75 5.5-5.38 5.8.43.37.8 1.08.8 2.18v3.12c0 .31.21.67.81.56A11.5 11.5 0 0 0 12 .8Z"/></svg> 加入讨论 <svg viewBox="0 0 24 24" class="icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a class="btn" href="https://github.com/dappweb/rattle-cn/blob/main/CONTRIBUTING.md">贡献指南 <svg viewBox="0 0 24 24" class="icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+</div></section>
+</main>
+<footer><div class="wrap"><a class="brand" href="/"><img src="/mark.svg" width="35" height="35" alt="">Rattle <span>中文社区</span></a><p>由 DappWeb 发起的独立开源社区，与 Anthropic 无隶属关系。</p><div><a href="https://github.com/dappweb/rattle-cn">GitHub</a><a href="https://github.com/dappweb/rattle-cn/issues">反馈问题</a><a href="https://github.com/dappweb/rattle-cn/blob/main/LICENSE">Apache-2.0</a></div></div></footer>
+<dialog aria-label="搜索站内内容"><div class="panel"><div class="field"><svg viewBox="0 0 24 24" class="icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.7" cy="10.7" r="7.4"/><path d="m16.4 16.3 4.8 4.8"/></svg><input type="search" autocomplete="off" aria-label="搜索文档与练习" id="query" placeholder="搜索文档与练习…"><button id="cancel" aria-label="关闭搜索"><svg viewBox="0 0 24 24" class="icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div>
+<div class="results"><a href="/first-proof/">读懂第一个证明<small>用 Rattle 的 max 函数，沿着程序、规格和 AnTT 证明理解两个分支。</small></a><a href="/lab/">动手找一个反例<small>互动练习，在浏览器切换实现与契约，枚举 65,536 组输入，查看通过数与反例。</small></a><a href="/setup/">搭建本地环境<small>在 Linux 上构建 Rattle 和 AnTT，检查 Toy.antt 与上游示例，了解运行要求与限制。</small></a><a href="/contract-example/">检查完 65,536 组输入，为什么 max 还是错的？<small>通过一个永远返回 255 的函数，发现程序契约中遗漏的条件。</small></a><a href="/glossary/">Rattle 与 AnTT 术语表<small>了解 u8、规格、契约、ensures、total、证明目标和枚举等概念。</small></a><p hidden id="empty">没找到相关内容，试试「契约」或「环境」。</p></div></div></dialog></body></html>

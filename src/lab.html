@@ -1,0 +1,20 @@
+<h1>动手找一个反例</h1>
+<p class="lead">要写一个返回较大值的函数。只要求结果不小于两个输入，够不够？先选一个实现，再看看哪种契约能发现问题。</p>
+<section id="experiment" class="lab">
+  <fieldset><legend>1　选择实现</legend>
+    <label><input type="radio" name="impl" value="max"> 返回较大值 <code>max(x, y)</code></label>
+    <label><input type="radio" name="impl" value="first"> 总是返回第一个数 <code>x</code></label>
+    <label><input type="radio" name="impl" value="cap" checked> 总是返回 <code>255</code></label>
+  </fieldset>
+  <fieldset><legend>2　选择要检查的契约</legend>
+    <label><input type="radio" name="spec" value="lower" checked> 结果不小于两个输入</label>
+    <label><input type="radio" name="spec" value="exact"> 结果不小于两个输入，且等于其中之一</label>
+  </fieldset>
+  <pre id="logic" aria-label="契约伪代码">result ≥ x ∧ result ≥ y</pre>
+  <button class="btn primary" id="run" type="button">检查所有输入 {{right}}</button>
+  <div id="report" role="status" aria-live="polite"></div>
+</section>
+<noscript>此练习需要启用 JavaScript。你也可以阅读<a href="/first-proof/">分支证明与自测</a>。</noscript>
+<h2>这个练习检查了什么？</h2>
+<p>两个输入都是 0 到 255 的整数。网页用 JavaScript 枚举 256 × 256 组输入，并检查你选中的条件。全程在本地完成，不执行外部代码，也没有调用 Rattle 编译器或 AnTT 证明检查器。</p>
+<details><summary>为什么返回 255 也可能通过？</summary><p>每个输入都不超过 255，因此第一种契约允许永远返回 255。加上“结果必须来自输入”之后，输入 0 和 0 就能揭示问题。即使一条规格已经得到证明，仍然要检查它是否准确表达了业务需求。</p></details>

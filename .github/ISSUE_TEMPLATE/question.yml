@@ -1,0 +1,28 @@
+name: 中文提问与纠错
+description: 询问一个概念、反馈文档错误或提出修改建议
+title: "[问答] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        这里是独立中文社区。提问会公开显示，请先删除密钥、个人信息和私有代码。
+  - type: input
+    id: source
+    attributes:
+      label: 相关页面或主题
+      description: 可以填页面链接、文件名、练习标题或概念名称。
+      placeholder: 例如，第一篇练习里的 ensures
+    validations:
+      required: true
+  - type: textarea
+    id: question
+    attributes:
+      label: 你想问什么，或哪里需要修改？
+      description: 可附上原句和你的理解。遇到报错时请贴出最小复现步骤及关键几行日志。
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: 补充信息或修改建议
+      description: 如涉及工具行为，请说明系统、工具来源和提交版本。如有参考资料，请附链接。

@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>搭建本地环境 · Rattle 中文社区</title>
+<meta name="description" content="在 Linux 上构建 Rattle 和 AnTT，检查 Toy.antt 与上游示例，了解运行要求与限制。">
+<link rel="canonical" href="https://rattle.dappweb.ai/setup/"><meta property="og:url" content="https://rattle.dappweb.ai/setup/">
+<meta property="og:site_name" content="Rattle 中文社区"><meta property="og:locale" content="zh_CN">
+<meta property="og:type" content="website"><meta property="og:title" content="搭建本地环境 · Rattle 中文社区"><meta property="og:description" content="在 Linux 上构建 Rattle 和 AnTT，检查 Toy.antt 与上游示例，了解运行要求与限制。">
+<meta property="og:image" content="https://rattle.dappweb.ai/share.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/mark.svg"><link rel="stylesheet" href="/style.css">
+<script type="module" src="/site.js"></script>
+</head>
+<body><a class="skip" href="#main">跳到正文</a>
+<header><div class="wrap bar"><a class="brand" href="/"><img src="/mark.svg" width="35" height="35" alt="">Rattle <span>中文社区</span></a>
+<nav id="nav" aria-label="主导航"><a href="/">首页</a><a href="/#learn" class="active">学习指南</a><a href="/lab/">互动练习</a><a href="/#resources">资源导航</a><a href="/#community">社区</a></nav>
+<div class="tools"><button id="open-search" aria-label="搜索站内内容"><svg viewBox="0 0 24 24" class="icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.7" cy="10.7" r="7.4"/><path d="m16.4 16.3 4.8 4.8"/></svg><span>搜索</span><kbd>⌘ K</kbd></button>
+<a class="git" aria-label="GitHub 开源仓库" href="https://github.com/dappweb/rattle-cn"><svg viewBox="0 0 24 24" class="icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M12 .8a11.5 11.5 0 0 0-3.64 22.41c.59.11.8-.25.8-.56v-2.12c-3.27.71-3.96-1.37-3.96-1.37-.53-1.36-1.31-1.72-1.31-1.72-1.07-.72.08-.71.08-.71 1.18.08 1.8 1.21 1.8 1.21 1.05 1.8 2.76 1.28 3.43.98.1-.76.41-1.28.75-1.57-2.61-.3-5.36-1.31-5.36-5.8 0-1.29.46-2.34 1.21-3.16-.12-.3-.52-1.5.12-3.12 0 0 .99-.32 3.25 1.21a11.27 11.27 0 0 1 5.91 0c2.26-1.53 3.25-1.21 3.25-1.21.64 1.62.24 2.82.12 3.12a4.55 4.55 0 0 1 1.21 3.16c0 4.51-2.75 5.5-5.38 5.8.43.37.8 1.08.8 2.18v3.12c0 .31.21.67.81.56A11.5 11.5 0 0 0 12 .8Z"/></svg></a>
+<button id="menu" aria-expanded="false" aria-controls="nav" aria-label="打开导航"><svg viewBox="0 0 24 24" class="icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18M3 12h18M3 19h18"/></svg></button></div>
+</div></header>
+<main id="main"><article><a class="back" href="/#learn">← 返回学习路径</a><h1>在 Linux 上搭建 Rattle 与 AnTT</h1>
+<p>想先体验证明检查，可以只构建 AnTT，检查一个教学文件。要验证 <a href="/first-proof/"><code>max</code> 练习</a>里的 Rattle 函数，还需完成编译器自举。以下步骤按上游固定版本整理，时间和资源均为上游估计。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>目标</th>
+<th>推荐准备</th>
+<th>预计构建时间</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a href="https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/README.md#getting-started">单独构建 AnTT</a></td>
+<td>x86-64 Linux、Rustup、C 编译器，约 9 GiB 内存</td>
+<td>约 15 分钟</td>
+</tr>
+<tr>
+<td><a href="https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/README.md#building-from-source">从源码构建 Rattle</a></td>
+<td>x86-64 Linux、AVX2、12 核、32 GiB 内存，基本使用约需 10 GB 磁盘</td>
+<td>约 4–6 小时</td>
+</tr>
+</tbody></table></div>
+<blockquote>
+<p>上游是未经安全审计的研究预览。请使用能联网的隔离开发环境和自己控制的缓存，只运行已审阅、可信的项目。完整测试套件另需约 100 GB 磁盘，本教程只选取小目标。</p>
+</blockquote>
+<h2>1. 固定源码版本</h2>
+<p>准备 Git、GCC 和 <a href="https://rustup.rs/">Rustup</a>。以下命令从一个空的工作目录开始，保留整个仓库，包括 <code>x86-model</code>。后续每组命令均从克隆得到的仓库根目录执行，括号内的目录切换只在该组内生效。</p>
+<pre><code class="language-bash">git clone https://github.com/anthropics/rattle.git
+cd rattle
+git switch --detach 3237c1496bb7566637d2bacf51c67d8c984d4e56
+git rev-parse HEAD
+uname -sm
+gcc --version
+rustup --version
+free -h
+df -h .
+</code></pre>
+<p>核对提交号和 <code>Linux x86_64</code>。若在 Apple Silicon 上学习，建议使用自己可控的 x86-64 Linux 主机。进入 <code>antt</code> 后，Rustup 会按项目的 <a href="https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/rust-toolchain.toml">工具链文件</a> 选择 Rust 版本。</p>
+<h2>2. 先检查一个 AnTT 文件</h2>
+<pre><code class="language-bash">(
+  set -e
+  cd antt
+  cargo build --release -p antt -p antt-core
+  export PATH=&quot;$PWD/target/release:$PATH&quot;
+  ANTT_CACHE_DIR=$(mktemp -d)
+  export ANTT_CACHE_DIR
+  cd docs/primer
+  antt check src/Toy.antt
+)
+</code></pre>
+<p>观察最后一条命令的退出状态。返回 0 表示所选文件在当前检查器和依赖下通过。<a href="https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/docs/primer/src/Toy.antt"><code>Toy.antt</code></a> 演示如何从代数规则推导结论。教程同目录的 <code>Holes.antt</code> 故意留有未完成的证明，所以检查整个目录会得到不同结果。详见 <a href="https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/antt/docs/primer.md">AnTT 入门指南</a>。</p>
+<h2>3. 构建 Rattle 编译器</h2>
+<p>先确认 CPU 暴露了 <code>avx2</code>，Bash 至少为 4.4、GNU coreutils 至少为 8.31。将 <a href="https://bazel.build/install/bazelisk">Bazelisk</a> 安装为 <code>bazel</code>，让它读取项目指定的 Bazel 版本。</p>
+<pre><code class="language-bash">grep -m1 -ow avx2 /proc/cpuinfo
+bash --version | head -n 1
+sort --version | head -n 1
+command -v bazel
+</code></pre>
+<p>缺少任何一项时先补齐环境。自举脚本会构建 AnTT，若只需要 Rattle，可从第 1 步直接跳到本节。</p>
+<pre><code class="language-bash">(
+  set -e
+  cd rattle
+  (cd ../antt &amp;&amp; rustup target add x86_64-unknown-linux-musl)
+  ./bootstrap.sh
+  test -x build/rattle
+  bazel build //tests/programs/separate/a:a
+  echo hello | bazel run //tests/programs/cat
+)
+</code></pre>
+<p>自举过程可能持续一小时没有输出。成功后应能找到可执行文件 <code>rattle/build/rattle</code>，随后 Bazel 检查示例库，最后的程序应回显 <code>hello</code>。请同时核对命令退出状态。跳过证明的 <code>--unproved</code> 构建不提供上游声明的保证。</p>
+<p><strong>复现记录</strong>　请写明提交号、系统和架构、CPU 特性、可用内存、执行命令、退出状态与首条相关报错。分享前移除用户名、内部路径和凭据。检查结果受<a href="https://github.com/anthropics/rattle/tree/3237c1496bb7566637d2bacf51c67d8c984d4e56#security-considerations">上游已知限制</a>约束，不适合生产部署。</p>
+
+    <a class="next" href="/first-proof/">读懂第一个证明 <svg viewBox="0 0 24 24" class="icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></article></main>
+<footer><div class="wrap"><a class="brand" href="/"><img src="/mark.svg" width="35" height="35" alt="">Rattle <span>中文社区</span></a><p>由 DappWeb 发起的独立开源社区，与 Anthropic 无隶属关系。</p><div><a href="https://github.com/dappweb/rattle-cn">GitHub</a><a href="https://github.com/dappweb/rattle-cn/issues">反馈问题</a><a href="https://github.com/dappweb/rattle-cn/blob/main/LICENSE">Apache-2.0</a></div></div></footer>
+<dialog aria-label="搜索站内内容"><div class="panel"><div class="field"><svg viewBox="0 0 24 24" class="icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.7" cy="10.7" r="7.4"/><path d="m16.4 16.3 4.8 4.8"/></svg><input type="search" autocomplete="off" aria-label="搜索文档与练习" id="query" placeholder="搜索文档与练习…"><button id="cancel" aria-label="关闭搜索"><svg viewBox="0 0 24 24" class="icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div>
+<div class="results"><a href="/first-proof/">读懂第一个证明<small>用 Rattle 的 max 函数，沿着程序、规格和 AnTT 证明理解两个分支。</small></a><a href="/lab/">动手找一个反例<small>互动练习，在浏览器切换实现与契约，枚举 65,536 组输入，查看通过数与反例。</small></a><a href="/setup/">搭建本地环境<small>在 Linux 上构建 Rattle 和 AnTT，检查 Toy.antt 与上游示例，了解运行要求与限制。</small></a><a href="/contract-example/">检查完 65,536 组输入，为什么 max 还是错的？<small>通过一个永远返回 255 的函数，发现程序契约中遗漏的条件。</small></a><a href="/glossary/">Rattle 与 AnTT 术语表<small>了解 u8、规格、契约、ensures、total、证明目标和枚举等概念。</small></a><p hidden id="empty">没找到相关内容，试试「契约」或「环境」。</p></div></div></dialog></body></html>

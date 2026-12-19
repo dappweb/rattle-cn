@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://rattle.dappweb.ai/sitemap.xml

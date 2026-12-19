@@ -1,0 +1,12 @@
+.DS_Store
+node_modules/
+.wrangler/
+.env
+.env.*
+.dev.vars*
+*.log
+coverage/
+
+# IndexNow ownership file, generated locally before release
+public/*.txt
+!public/robots.txt
