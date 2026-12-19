@@ -20,6 +20,8 @@ DappWeb 发起的独立开源学习社区。我们用小程序、反例和可复
 
 A 得 40 分，B 得 90 分。如果返回的分数是 90，却选了工具 A，只检查最大值就会漏掉这次错误。[运行离线路由实验](examples/agent-routing/)可以比较四种验收规则。示例只用 Python 标准库，数据为合成样例，运行时不调用大模型。
 
+可以从[掘金上的交换测试](https://juejin.cn/post/7720577043797278774)读起，再[打开中文 Jupyter 笔记](examples/agent-routing/agent-lab.ipynb)，动手检查同分规则、JSON 字段类型和并发调用的结果配对。
+
 ## 参与
 
 欢迎提交[提问与纠错](https://github.com/dappweb/rattle-cn/issues/new?template=question.yml)、[复现报告](https://github.com/dappweb/rattle-cn/issues/new?template=reproduce.yml)或一组能说明某条契约为什么必要的反例。发布前请删除隐私信息。
