@@ -1,0 +1,60 @@
+{
+  "schema": "counter-lab/1",
+  "mode": "snapshot",
+  "comparison": "strict_full_bytes",
+  "chain": {
+    "network": "devnet",
+    "rpc": "https://api.devnet.solana.com",
+    "commitment": "finalized",
+    "observed_at": "2026-12-19T21:36:43+00:00",
+    "read_slot": 534918611,
+    "deployment_slot": 534600340,
+    "program": "5kbvAcXT4Mr9jKdvx5MBMuSC6HCGFb2JvaFtHWKzhHW7",
+    "program_data": "2XSHKcGwE2aa7x4H2mVbugsbCdgnLR9N8S3mwKAJ83Mc",
+    "upgrade_authority": "6Edem9xjdFBDThzNe4kR1SbM7DQgSmYQtf3izFxXGSh",
+    "upgradeable": true,
+    "size": 4728,
+    "sha256": "dd15f79609900315e957f2574196982e0e5d3335a713603edd9d3fa9188dfd3f"
+  },
+  "results": [
+    {
+      "id": "A",
+      "source_revision": "776da2433fdcb814fc0782052450015e97f1450a",
+      "source_sha256": "4478484a05b22fefe52b73269b92127812f5e91b5b0631462962ed52fd34a822",
+      "compiler": "rattle-svm",
+      "compiler_revision": "776da2433fdcb814fc0782052450015e97f1450a",
+      "instructions": 376,
+      "size": 4728,
+      "sha256": "dd15f79609900315e957f2574196982e0e5d3335a713603edd9d3fa9188dfd3f",
+      "exact_match": true,
+      "first_difference_offset": null
+    },
+    {
+      "id": "B",
+      "source_revision": "776da2433fdcb814fc0782052450015e97f1450a",
+      "source_sha256": "4478484a05b22fefe52b73269b92127812f5e91b5b0631462962ed52fd34a822",
+      "compiler": "rattlec",
+      "compiler_revision": "f8f0eee584b57490a6821973b0a8f91bdc2fa01c",
+      "instructions": 97,
+      "size": 2424,
+      "sha256": "adc578924e8fa731e49bcc24995c8fdfd072a0f05a53e9f719338a4390610904",
+      "exact_match": false,
+      "first_difference_offset": 24
+    },
+    {
+      "id": "C",
+      "source_revision": "f8f0eee584b57490a6821973b0a8f91bdc2fa01c",
+      "source_sha256": "704c152dfe8d551fc09d2243bfa991f26f2616490a8a2247ef7d98974a3284c7",
+      "compiler": "rattlec",
+      "compiler_revision": "f8f0eee584b57490a6821973b0a8f91bdc2fa01c",
+      "instructions": 94,
+      "size": 2256,
+      "sha256": "5edc8d5145233dbde24554f3090c8c4c5b6924c2fc464c938f3e20589987d3d5",
+      "exact_match": false,
+      "first_difference_offset": 24
+    }
+  ],
+  "matching_ids": [
+    "A"
+  ]
+}

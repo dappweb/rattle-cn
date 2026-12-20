@@ -1,0 +1,12 @@
+DappWeb — Rattle 中文社区 · Counter Devnet 实验
+Independent educational material, prepared with AI assistance.
+
+The unmodified examples in sources/ and the corresponding compiled sample
+data in data/builds.json derive from RattleSolana/rattlec, examples/counter.rt.
+Revisions 776da2433fdcb814fc0782052450015e97f1450a and
+f8f0eee584b57490a6821973b0a8f91bdc2fa01c, Apache License 2.0.
+Upstream: https://github.com/RattleSolana/rattlec
+data/devnet.json records a read-only public Solana Devnet RPC response.
+The HTML includes the build and RPC byte samples as inert data.
+This educational lab is not affiliated with Rattle Solana, Anthropic,
+or the Solana Foundation. See LICENSE for the Apache License 2.0.

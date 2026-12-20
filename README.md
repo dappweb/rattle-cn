@@ -22,6 +22,10 @@ A 得 40 分，B 得 90 分。如果返回的分数是 90，却选了工具 A，
 
 可以从[掘金上的交换测试](https://juejin.cn/post/7720577043797278774)读起，再[打开中文 Jupyter 笔记](examples/agent-routing/agent-lab.ipynb)，动手检查同分规则、JSON 字段类型和并发调用的结果配对。
 
+## 复现 Solana Devnet 上的 Counter
+
+同一份源码用两个编译器构建，为什么一个文件有 4,728 字节，另一个只有 2,424 字节？[打开中文 Counter 实验](examples/solana-counter/)，先对照三份构建和一次编译失败，再用 Python 逐字节核对 Devnet 快照。离线练习无需钱包。实验使用独立项目 [Rattle Solana](https://www.rattlesolana.xyz/) 的工具链，字节匹配只说明本次构建与快照一致。
+
 ## 参与
 
 欢迎提交[提问与纠错](https://github.com/dappweb/rattle-cn/issues/new?template=question.yml)、[复现报告](https://github.com/dappweb/rattle-cn/issues/new?template=reproduce.yml)或一组能说明某条契约为什么必要的反例。发布前请删除隐私信息。
